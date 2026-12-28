@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LAiSSEZ FAiRE — Apothecary &amp; Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #FBF6F0;
+      --blush: #F7E4E7;
+      --coral: #D96B7B;
+      --sky: #7EB8DA;
+      --plum: #3A2E32;
+      --plum-soft: rgba(58, 46, 50, 0.72);
+      --border: rgba(58, 46, 50, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--parchment);
+      color: var(--plum);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+      background-image: radial-gradient(rgba(126, 184, 218, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .brand-header {
+      text-align: center;
+      padding: 20px 16px 16px;
+      background: var(--blush);
+      border: 1.5px solid var(--plum);
+      border-radius: 20px;
+      position: relative;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 0 rgba(58, 46, 50, 0.1);
+    }
+
+    .stars {
+      color: var(--sky);
+      font-size: 14px;
+      letter-spacing: 8px;
+      margin-bottom: 4px;
+    }
+
+    .wordmark {
+      font-family: 'Limelight', Georgia, serif;
+      font-size: 32px;
+      line-height: 1.05;
+      letter-spacing: 1px;
+      color: var(--plum);
+      text-transform: uppercase;
+    }
+
+    .subhead {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--plum-soft);
+      margin-top: 6px;
+    }
+
+    .ops-trigger {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--plum-soft);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .ops-trigger:hover {
+      border-color: var(--coral);
+      color: var(--plum);
+    }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--plum);
+      background: var(--parchment);
+      color: var(--plum);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    /* Cards */
+    .card {
+      background: #fff;
+      border: 1.5px solid var(--plum);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 0 rgba(58, 46, 50, 0.08);
+    }
+
+    .card-title {
+      font-family: 'Limelight', Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 6px;
+      color: var(--plum);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--plum-soft);
+      margin-bottom: 12px;
+    }
+
+    /* Status Pill */
+    .pill {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--plum);
+      background: var(--blush);
+      color: var(--plum);
+    }
+
+    .pill.in-stock {
+      background: #e1f3fc;
+      border-color: var(--sky);
+    }
+
+    .pill.sold-out {
+      background: #f5d8dc;
+      border-color: var(--coral);
+    }
+
+    /* Specimen List */
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .specimen-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--parchment);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .specimen-item:hover,
+    .specimen-item.selected {
+      border-color: var(--coral);
+      background: var(--blush);
+    }
+
+    .specimen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .specimen-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .specimen-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--plum-soft);
+    }
+
+    /* Inputs & Buttons */
+    label {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      margin-top: 10px;
+      color: var(--plum);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 14px;
+      padding: 9px 11px;
+      border: 1.5px solid var(--plum);
+      border-radius: 10px;
+      background: var(--parchment);
+      color: var(--plum);
+    }
+
+    textarea { resize: vertical; min-height: 70px; }
+
+    .btn {
+      width: 100%;
+      margin-top: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--plum);
+      background: var(--coral);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background: var(--sky);
+      color: var(--plum);
+    }
+
+    .btn.ghost {
+      background: var(--parchment);
+      color: var(--plum);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .mono-box {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      background: var(--parchment);
+      border: 1px dashed var(--plum);
+      border-radius: 10px;
+      padding: 10px;
+      word-break: break-all;
+      margin-top: 8px;
+    }
+
+    .perk-locked {
+      background: var(--blush);
+      border: 1.5px dashed var(--coral);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .perk-unlocked {
+      background: #e1f3fc;
+      border: 1.5px solid var(--sky);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .notice {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      margin-top: 8px;
+      color: var(--plum);
+    }
+
+    .hidden { display: none !important; }
+
+    .sync-bar {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      text-align: center;
+      color: var(--plum-soft);
+      margin-bottom: 12px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ops-divider {
+      border-top: 1.5px dashed var(--border);
+      margin: 14px 0;
+    }
+
+    footer {
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--plum-soft);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand-header">
+      <button class="ops-trigger" id="opsTriggerBtn" title="Studio Ops">OPS</button>
+      <div class="stars">✦ ★ ✦</div>
+      <div class="wordmark">LAiSSEZ<br>FAiRE</div>
+      <div class="subhead">[it’s a way of life]</div>
+    </header>
+
+    <div class="sync-bar" id="syncStatus">Connecting to Apothecary ledger…</div>
+
+    <nav class="nav-tabs" id="mainTabs">
+      <button class="tab-btn active" data-tab="specimens">Specimens</button>
+      <button class="tab-btn" data-tab="drops">Drops</button>
+      <button class="tab-btn" data-tab="tea">The Tea</button>
+    </nav>
+
+    <!-- TAB: SPECIMENS -->
+    <section id="tab-specimens">
+      <div class="card">
+        <div class="card-title">What’s in Your Hand?</div>
+        <div class="card-subtitle">Select a vessel to view its live batch code, pour date, and status.</div>
+        <div id="specimenList" class="specimen-grid"></div>
+      </div>
+
+      <div class="card hidden" id="dossierCard">
+        <div class="specimen-top">
+          <div class="card-title" id="dossierName" style="margin-bottom:0;">—</div>
+          <span class="pill" id="dossierStatus">—</span>
+        </div>
+        <div class="specimen-meta" id="dossierVessel" style="margin-top:4px;">—</div>
+        <div class="mono-box" id="dossierMeta">Batch: —<br>Poured: —</div>
+        <label>Jar Link</label>
+        <div class="mono-box" id="dossierJarLink">—</div>
+        <button class="btn secondary" id="copyJarLinkBtn">Copy Jar Link</button>
+        <div class="notice" id="copyNotice"></div>
+      </div>
+    </section>
+
+    <!-- TAB: DROPS -->
+    <section id="tab-drops" class="hidden">
+      <div class="card">
+        <div class="card-title">Upcoming Drops</div>
+        <div class="card-subtitle">Live release schedule straight from the studio ledger.</div>
+        <div id="dropsList" class="specimen-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop Alerts</div>
+        <div class="card-subtitle">Drop your email or phone to get first dibs on the next small batch.</div>
+        <form id="signupForm">
+          <label for="signupContact">Email or Phone</label>
+          <input id="signupContact" type="text" placeholder="you@example.com or 205-555-0199" required />
+          <label for="signupNotes">Favorite Vessel (optional)</label>
+          <input id="signupNotes" type="text" placeholder="e.g. Happy Hippie tin" />
+          <button class="btn" type="submit" id="signupBtn">Join Drop List</button>
+          <div class="notice" id="signupNotice"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB: THE TEA -->
+    <section id="tab-tea" class="hidden">
+      <div class="card">
+        <div class="card-title">The Tea</div>
+        <div class="card-subtitle">Share how your batch treated you.</div>
+
+        <div class="perk-locked" id="teaLockedBanner">
+          Finish <strong>The Tea</strong> with your batch code to unlock <strong>10% off your next jar</strong>.
+        </div>
+
+        <form id="teaForm">
+          <label for="teaBatch">Batch Code</label>
+          <input id="teaBatch" type="text" placeholder="e.g. HH-v1-1126B01" required />
+
+          <label for="teaRating">Rating (1–5)</label>
+          <select id="teaRating" required>
+            <option value="5">5 — Obsessed</option>
+            <option value="4">4 — Really liked it</option>
+            <option value="3">3 — Solid</option>
+            <option value="2">2 — Needs tweaking</option>
+            <option value="1">1 — Not for me</option>
+          </select>
+
+          <label for="teaContact">Email or Phone (optional)</label>
+          <input id="teaContact" type="text" placeholder="For order follow-up" />
+
+          <label for="teaNotes">Your Review</label>
+          <textarea id="teaNotes" placeholder="Texture, scent, absorption, what you loved or would change…" required></textarea>
+
+          <button class="btn" type="submit" id="teaSubmitBtn">Submit The Tea</button>
+          <div class="notice" id="teaNotice"></div>
+        </form>
+
+        <div class="perk-unlocked hidden" id="teaUnlockedBox">
+          <div style="font-size:13px; margin-bottom:4px;">Thanks for spilling the tea! Your repeat-order code:</div>
+          <div style="font-family:'Space Mono', monospace; font-size:16px; font-weight:700;" id="teaRewardCode"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: STUDIO OPS (PIN-LOCKED) -->
+    <section id="tab-ops" class="hidden">
+      <div class="card" id="opsPinCard">
+        <div class="card-title">Studio Ops</div>
+        <div class="card-subtitle">Enter your 4-digit studio PIN to unlock batch updates and the stovetop scaler.</div>
+        <label for="opsPinInput">PIN</label>
+        <input id="opsPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+        <button class="btn" id="opsUnlockBtn">Unlock Bench</button>
+        <div class="notice" id="opsPinNotice"></div>
+        <button class="btn ghost" id="opsBackBtn">Back to Customer View</button>
+      </div>
+
+      <div class="card hidden" id="opsBenchCard">
+        <div class="specimen-top">
+          <div class="card-title" style="margin-bottom:0;">Studio Ops Bench</div>
+          <button class="ops-trigger" style="position:static;" id="opsLockBtn">Lock</button>
+        </div>
+
+        <div class="ops-divider"></div>
+        <div style="font-weight:600; margin-bottom:4px;">Update Live Batch</div>
+        <form id="opsBatchForm">
+          <label for="opsSlug">Specimen</label>
+          <select id="opsSlug">
+            <option value="happy-hippie">Happy Hippie (Sliding Tin)</option>
+            <option value="bud-balm">Bud Balm (Twist-Up Tube)</option>
+            <option value="canna-budder">Canna Budder (2oz Jar)</option>
+            <option value="chronic-creme">Chronic Crème (2oz Jar)</option>
+            <option value="kush-grease">Kush Grease (2oz Jar)</option>
+            <option value="ganja-gas">Ganja Gas (2oz Jar)</option>
+            <option value="heavenly-hash">Heavenly Hash (2oz Jar)</option>
+            <option value="sample-sack">Sample Sack</option>
+          </select>
+
+          <div class="row-2">
+            <div>
+              <label for="opsBatchCode">Batch Code</label>
+              <input id="opsBatchCode" type="text" placeholder="HH-v1-1226B02" required />
+            </div>
+            <div>
+              <label for="opsDate">Pour Date</label>
+              <input id="opsDate" type="date" required />
+            </div>
+          </div>
+
+          <label for="opsStatus">Status</label>
+          <select id="opsStatus">
+            <option value="In Stock">In Stock</option>
+            <option value="Low Stock">Low Stock</option>
+            <option value="Restocking">Restocking</option>
+            <option value="Sold Out">Sold Out</option>
+          </select>
+
+          <button class="btn secondary" type="submit" id="opsSaveBatchBtn">Save Batch to Sheet</button>
+          <div class="notice" id="opsBatchNotice"></div>
+        </form>
+
+        <div class="ops-divider"></div>
+        <div style="font-weight:600; margin-bottom:4px;">Stovetop Gram Scaler</div>
+        <div class="row-2">
+          <div>
+            <label for="scaleTotalG">Target Batch (g)</label>
+            <input id="scaleTotalG" type="number" value="200" min="1" step="1" />
+          </div>
+          <div>
+            <label for="scalePct">Ingredient (%)</label>
+            <input id="scalePct" type="number" value="15" min="0" max="100" step="0.1" />
+          </div>
+        </div>
+        <div class="mono-box" id="scaleOutput">Weigh: 30.0 g</div>
+      </div>
+    </section>
+
+    <footer>LAiSSEZ FAiRE • www.laissezfaire.cloud</footer>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwQg3MxQjIxcUUKuuEQO593NQrMmVK-t1zdCORI1v-bz4LbO2S4zMcLCS5-E0O_wFFTzQ/exec';
+    const OPS_PIN = '4547';
+    const REWARD_PARTS = ['THETEA', '10', 'LF'];
+
+    const DEFAULT_SPECIMENS = [
+      { slug: 'happy-hippie', vessel_name: 'Happy Hippie — Rectangular Sliding Tin', batch_code: 'HH-v1-1126B01', created_date: '2026-11-26', status: 'In Stock' },
+      { slug: 'bud-balm', vessel_name: 'Bud Balm — Twist-Up Tube', batch_code: 'BB-V1-B01', created_date: '2026-11-26', status: 'In Stock' },
+      { slug: 'canna-budder', vessel_name: 'Canna Budder — 2oz Jar', batch_code: 'Pending', created_date: '', status: 'Restocking' },
+      { slug: 'chronic-creme', vessel_name: 'Chronic Crème — 2oz Jar', batch_code: 'CC-v1-1126B01', created_date: '2026-11-26', status: 'In Stock' },
+      { slug: 'kush-grease', vessel_name: 'Kush Grease — 2oz Jar', batch_code: 'Pending', created_date: '', status: 'Restocking' },
+      { slug: 'ganja-gas', vessel_name: 'Ganja Gas — 2oz Jar', batch_code: 'Pending', created_date: '', status: 'Restocking' },
+      { slug: 'heavenly-hash', vessel_name: 'Heavenly Hash — 2oz Jar', batch_code: 'Pending', created_date: '', status: 'Restocking' },
+      { slug: 'sample-sack', vessel_name: 'Sample Sack', batch_code: 'Promo', created_date: '', status: 'In Stock' }
+    ];
+
+    let state = {
+      batches: [...DEFAULT_SPECIMENS],
+      drops: [],
+      selectedSlug: null,
+      opsUnlocked: false
+    };
+
+    function fmtDate(val) {
+      if (!val) return '—';
+      const s = String(val);
+      return s.length >= 10 ? s.slice(0, 10) : s;
+    }
+
+    function statusClass(status) {
+      const s = String(status || '').toLowerCase();
+      if (s.includes('in stock')) return 'in-stock';
+      if (s.includes('sold out')) return 'sold-out';
+      return '';
+    }
+
+    function buildJarLink(item) {
+      const base = window.location.origin + window.location.pathname;
+      const params = new URLSearchParams();
+      params.set('specimen', item.slug);
+      if (item.batch_code && item.batch_code !== 'Pending') {
+        params.set('batch', item.batch_code);
+      }
+      return `${base}?${params.toString()}`;
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      ['specimens', 'drops', 'tea', 'ops'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+    }
+
+    function renderSpecimens() {
+      const list = document.getElementById('specimenList');
+      list.innerHTML = '';
+      state.batches.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'specimen-item' + (state.selectedSlug === item.slug ? ' selected' : '');
+        el.innerHTML = `
+          <div class="specimen-top">
+            <div class="specimen-name">${item.vessel_name || item.slug}</div>
+            <span class="pill ${statusClass(item.status)}">${item.status || 'In Stock'}</span>
+          </div>
+          <div class="specimen-meta">Batch: ${item.batch_code || '—'} · Poured: ${fmtDate(item.created_date)}</div>
+        `;
+        el.addEventListener('click', () => selectSpecimen(item.slug));
+        list.appendChild(el);
+      });
+    }
+
+    function selectSpecimen(slug) {
+      const item = state.batches.find(b => b.slug === slug);
+      if (!item) return;
+      state.selectedSlug = slug;
+      renderSpecimens();
+
+      const card = document.getElementById('dossierCard');
+      card.classList.remove('hidden');
+      document.getElementById('dossierName').textContent = item.vessel_name || item.slug;
+      const pill = document.getElementById('dossierStatus');
+      pill.textContent = item.status || 'In Stock';
+      pill.className = 'pill ' + statusClass(item.status);
+      document.getElementById('dossierVessel').textContent = `Slug: ${item.slug}`;
+      document.getElementById('dossierMeta').innerHTML = `Batch: ${item.batch_code || '—'}<br>Poured: ${fmtDate(item.created_date)}`;
+      document.getElementById('dossierJarLink').textContent = buildJarLink(item);
+      document.getElementById('copyNotice').textContent = '';
+
+      if (item.batch_code && item.batch_code !== 'Pending' && item.batch_code !== 'Promo') {
+        document.getElementById('teaBatch').value = item.batch_code;
+      }
+    }
+
+    function renderDrops() {
+      const list = document.getElementById('dropsList');
+      list.innerHTML = '';
+      if (!state.drops.length) {
+        list.innerHTML = '<div class="specimen-meta">No upcoming drops posted yet. Join the alert list below.</div>';
+        return;
+      }
+      state.drops.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'specimen-item';
+        el.innerHTML = `
+          <div class="specimen-top">
+            <div class="specimen-name">${d.title || 'Small Batch Drop'}</div>
+            <span class="pill">${d.status || 'Upcoming'}</span>
+          </div>
+          <div class="specimen-meta">${fmtDate(d.drop_date)} · ${d.vessels || d.type || ''}</div>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    async function loadLiveSheet() {
+      const syncEl = document.getElementById('syncStatus');
+      try {
+        const res = await fetch(API_URL, { method: 'GET' });
+        const data = await res.json();
+        if (Array.isArray(data.batches) && data.batches.length > 0) {
+          const merged = DEFAULT_SPECIMENS.map(def => {
+            const match = data.batches.find(r => String(r.slug).trim() === def.slug);
+            return match ? { ...def, ...match } : def;
+          });
+          data.batches.forEach(row => {
+            if (row.slug && !merged.some(m => m.slug === String(row.slug).trim())) {
+              merged.push(row);
+            }
+          });
+          state.batches = merged;
+        }
+        if (Array.isArray(data.drops)) {
+          state.drops = data.drops;
+        }
+        syncEl.textContent = 'Live sheet synced · ' + fmtDate(data.updated_at);
+      } catch (err) {
+        syncEl.textContent = 'Offline fallback view (could not reach sheet)';
+      }
+      renderSpecimens();
+      renderDrops();
+
+      // Check URL params for Jar Link scan
+      const params = new URLSearchParams(window.location.search);
+      const qSpec = params.get('specimen');
+      if (qSpec) selectSpecimen(qSpec);
+    }
+
+    async function postToSheet(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    // Event bindings
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('opsTriggerBtn').addEventListener('click', () => switchTab('ops'));
+    document.getElementById('opsBackBtn').addEventListener('click', () => switchTab('specimens'));
+
+    document.getElementById('copyJarLinkBtn').addEventListener('click', async () => {
+      const link = document.getElementById('dossierJarLink').textContent;
+      try {
+        await navigator.clipboard.writeText(link);
+        document.getElementById('copyNotice').textContent = 'Jar Link copied!';
+      } catch {
+        document.getElementById('copyNotice').textContent = 'Copy manually from the box above.';
+      }
+    });
+
+    // Drop Alert signup
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('signupBtn');
+      const notice = document.getElementById('signupNotice');
+      btn.disabled = true;
+      notice.textContent = 'Saving…';
+      try {
+        await postToSheet({
+          action: 'signup',
+          channel: 'Drop List',
+          contact_or_code: document.getElementById('signupContact').value.trim(),
+          notes: document.getElementById('signupNotes').value.trim()
+        });
+        notice.textContent = 'You’re on the drop list!';
+        e.target.reset();
+      } catch {
+        notice.textContent = 'Could not save right now—try again in a moment.';
+      }
+      btn.disabled = false;
+    });
+
+    // The Tea survey
+    document.getElementById('teaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('teaSubmitBtn');
+      const notice = document.getElementById('teaNotice');
+      btn.disabled = true;
+      notice.textContent = 'Posting review…';
+      try {
+        await postToSheet({
+          action: 'the_tea',
+          channel: 'The Tea',
+          batch_code: document.getElementById('teaBatch').value.trim(),
+          rating: document.getElementById('teaRating').value,
+          contact_or_code: document.getElementById('teaContact').value.trim(),
+          notes: document.getElementById('teaNotes').value.trim()
+        });
+        notice.textContent = '';
+        document.getElementById('teaLockedBanner').classList.add('hidden');
+        document.getElementById('teaRewardCode').textContent = REWARD_PARTS.join('-');
+        document.getElementById('teaUnlockedBox').classList.remove('hidden');
+        e.target.reset();
+      } catch {
+        notice.textContent = 'Could not submit right now—try again in a moment.';
+      }
+      btn.disabled = false;
+    });
+
+    // Studio Ops PIN
+    document.getElementById('opsUnlockBtn').addEventListener('click', () => {
+      const val = document.getElementById('opsPinInput').value.trim();
+      if (val === OPS_PIN) {
+        state.opsUnlocked = true;
+        document.getElementById('opsPinCard').classList.add('hidden');
+        document.getElementById('opsBenchCard').classList.remove('hidden');
+        document.getElementById('opsPinNotice').textContent = '';
+        document.getElementById('opsDate').value = new Date().toISOString().slice(0, 10);
+      } else {
+        document.getElementById('opsPinNotice').textContent = 'Wrong PIN.';
+      }
+    });
+
+    document.getElementById('opsLockBtn').addEventListener('click', () => {
+      state.opsUnlocked = false;
+      document.getElementById('opsPinInput').value = '';
+      document.getElementById('opsBenchCard').classList.add('hidden');
+      document.getElementById('opsPinCard').classList.remove('hidden');
+    });
+
+    // Save batch from Studio Ops
+    document.getElementById('opsBatchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('opsSaveBatchBtn');
+      const notice = document.getElementById('opsBatchNotice');
+      btn.disabled = true;
+      notice.textContent = 'Updating Google Sheet…';
+      const slug = document.getElementById('opsSlug').value;
+      const vessel_name = document.getElementById('opsSlug').selectedOptions[0].textContent;
+      const batch_code = document.getElementById('opsBatchCode').value.trim();
+      const created_date = document.getElementById('opsDate').value;
+      const status = document.getElementById('opsStatus').value;
+      try {
+        await postToSheet({ action: 'update_batch', slug, vessel_name, batch_code, created_date, status });
+        notice.textContent = 'Saved live to Google Sheet!';
+        await loadLiveSheet();
+      } catch {
+        notice.textContent = 'Save failed—check connection.';
+      }
+      btn.disabled = false;
+    });
+
+    // Stovetop scaler
+    function updateScaler() {
+      const total = parseFloat(document.getElementById('scaleTotalG').value) || 0;
+      const pct = parseFloat(document.getElementById('scalePct').value) || 0;
+      const grams = (total * (pct / 100)).toFixed(1);
+      document.getElementById('scaleOutput').textContent = `Weigh: ${grams} g`;
+    }
+    document.getElementById('scaleTotalG').addEventListener('input', updateScaler);
+    document.getElementById('scalePct').addEventListener('input', updateScaler);
+    updateScaler();
+
+    loadLiveSheet();
+  </script>
+</body>
+</html>
